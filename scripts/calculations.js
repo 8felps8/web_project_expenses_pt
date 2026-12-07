@@ -1,5 +1,6 @@
 let budgetValue = 0;
 let totalExpensesValue = 0;
+let balanceColor = "green";
 
 const expenseEntries = [
   ["groceries", 33],
@@ -26,4 +27,16 @@ function calculateAverageExpense() {
 
 function calculateBalance() {
   return budgetValue - totalExpensesValue;
+}
+
+function updateBalanceColor() {
+  const blance = calculateBalance();
+
+  if (calculateBalance() < 0) {
+    balanceColor = "red";
+  } else if (calculateBalance() < budgetValue * 0.25) {
+    balanceColor = "orange";
+  } else {
+    balanceColor = "green";
+  }
 }
