@@ -10,3 +10,8 @@ const expenseEntries = [
   ["groceries", 28],
   ["subscriptions", 12],
 ];
+
+for (const expense of expenseEntries) {
+  totalExpensesValue += expense[1];
+  console.log("despesas totais: " + totalExpensesValue);
+}
