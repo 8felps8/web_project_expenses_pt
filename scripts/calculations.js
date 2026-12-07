@@ -15,3 +15,11 @@ for (const expense of expenseEntries) {
   totalExpensesValue += expense[1];
   console.log("despesas totais: " + totalExpensesValue);
 }
+
+function calculateAverageExpense() {
+  if (expenseEntries.length === 0) {
+    return 0;
+  }
+  console.log(totalExpensesValue / expenseEntries.length);
+  return totalExpensesValue / expenseEntries.length;
+}
