@@ -48,3 +48,32 @@ function calculateCategoryExpenses(category) {
   }
   return soma;
 }
+
+function calculateLargestCategory() {
+  const categories = [
+    "groceries",
+    "restaurants",
+    "transport",
+    "home",
+    "subscriptions",
+  ];
+
+  const categoriesTotals = [];
+
+  for (const category of categories) {
+    const total = calculateCategoryExpenses(category);
+    categoriesTotals.push([category, total]);
+  }
+
+  let largestCategory = categoriesTotals[0][0];
+  let largestTotal = categoriesTotals[0][1];
+
+  for (const categoryTotal of categoriesTotals) {
+    if (categoryTotal[1] > largestTotal) {
+      largestTotal = categoryTotal[1];
+      largestCategory = categoryTotal[0];
+    }
+  }
+
+  return largestCategory;
+}
