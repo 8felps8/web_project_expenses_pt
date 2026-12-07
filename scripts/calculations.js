@@ -30,8 +30,6 @@ function calculateBalance() {
 }
 
 function updateBalanceColor() {
-  const blance = calculateBalance();
-
   if (calculateBalance() < 0) {
     balanceColor = "red";
   } else if (calculateBalance() < budgetValue * 0.25) {
@@ -39,4 +37,14 @@ function updateBalanceColor() {
   } else {
     balanceColor = "green";
   }
+}
+
+function calculateCategoryExpenses(category) {
+  let soma = 0;
+  for (const entries of expenseEntries) {
+    if (entries[0] === category) {
+      soma += entries[1];
+    }
+  }
+  return soma;
 }
