@@ -23,3 +23,7 @@ function calculateAverageExpense() {
   console.log(totalExpensesValue / expenseEntries.length);
   return totalExpensesValue / expenseEntries.length;
 }
+
+function calculateBalance() {
+  return budgetValue - totalExpensesValue;
+}
